@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questionnaire post-retour dynamique – Educobjet</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent-bg: #eff6ff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --danger: #b91c1c;
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: all 0.2s ease;
+    }
+
+    /* Mode Lecture facilitée (FALC / Confort) */
+    body.lecture-facilitee {
+      font-size: 1.15rem;
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+      background: #fefce8;
+    }
+    body.lecture-facilitee .card {
+      border: 2px solid #0f172a;
+    }
+    body.lecture-facilitee .helper-note {
+      font-size: 1.05rem;
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .btn-toggle-falc {
+      background: var(--accent-bg);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-toggle-falc:hover {
+      background: #dbeafe;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .req {
+      color: var(--danger);
+      margin-left: 3px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      border-color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Info box & Tutorial box */
+    .info-box {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .tuto-box {
+      background: var(--warning-bg);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .tuto-title {
+      font-weight: 700;
+      color: #92400e;
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tuto-steps {
+      margin: 0;
+      padding-left: 20px;
+      color: #78350f;
+    }
+    .tuto-steps li {
+      margin-bottom: 6px;
+    }
+
+    /* Add Object bar */
+    .add-object-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .add-object-row input {
+      flex: 1 1 220px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: #f1f5f9; }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover { background: #166534; }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border-color: #fca5a5;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+    .btn-danger-outline:hover { background: #fef2f2; }
+
+    /* Quick chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .chip:hover {
+      background: #e2e8f0;
+    }
+
+    /* Dynamic object block */
+    .object-card {
+      border: 1px solid #bfdbfe;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .object-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .object-card-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .conditional-field {
+      margin-top: 10px;
+      padding: 12px;
+      background: #fff;
+      border-left: 3px solid var(--warning);
+      border-radius: 6px;
+      display: none;
+    }
+    .conditional-field.visible {
+      display: block;
+    }
+
+    /* Export panel */
+    .export-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .btn-large {
+      padding: 14px 16px;
+      font-size: 1rem;
+      flex-direction: column;
+      text-align: center;
+      gap: 4px;
+    }
+    .btn-large small {
+      font-weight: 400;
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .feedback-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #86efac;
+      font-weight: 600;
+      display: none;
+    }
+    .feedback-msg.show {
+      display: block;
+    }
+
+    .error-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+      font-weight: 600;
+      display: none;
+    }
+    .error-msg.show {
+      display: block;
+    }
+
+    .preview-box {
+      margin-top: 14px;
+      display: none;
+    }
+    .preview-box.show { display: block; }
+    .preview-box textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      min-height: 160px;
+      background: #f8fafc;
+    }
+
+    .helper-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>Questionnaire post-retour dynamique</h1>
+          <p class="subtitle">Évaluation des objets utilisés avec questions dynamiques par objet (accès libre, sans connexion).</p>
+        </div>
+        <button type="button" class="btn-toggle-falc" id="toggleFalc" aria-pressed="false">
+          👁️ Lecture facilitée
+        </button>
+      </div>
+    </header>
+
+    <form id="evalForm" novalidate>
+      <!-- Identification (optionnelle mais pratique pour associer le retour) -->
+      <section class="card">
+        <h2>👤 Vos informations (pour identifier le retour)</h2>
+        <p class="section-desc">Ces informations restent uniquement sur votre appareil tant que vous ne les envoyez pas.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" placeholder="Votre prénom" />
+          </div>
+          <div class="field">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" placeholder="Votre nom" />
+          </div>
+          <div class="field">
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" placeholder="prenom.nom@ac-amiens.fr" />
+          </div>
+          <div class="field">
+            <label for="malle">Malle empruntée</label>
+            <input type="text" id="malle" placeholder="Ex. : Malle inclusive 3" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1 : Évaluation générale -->
+      <section class="card">
+        <h2>📊 Évaluation générale</h2>
+        <p class="section-desc">Votre retour d'expérience global</p>
+
+        <div class="field">
+          <label for="satisfaction_globale">Comment évaluez-vous votre expérience globale avec cette malle ?<span class="req">*</span></label>
+          <select id="satisfaction_globale" required>
+            <option value="">-- Sélectionnez une réponse --</option>
+            <option value="Très satisfait">Très satisfait</option>
+            <option value="Satisfait">Satisfait</option>
+            <option value="Neutre">Neutre</option>
+            <option value="Peu satisfait">Peu satisfait</option>
+            <option value="Pas du tout satisfait">Pas du tout satisfait</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="commentaire_general">Commentaire général sur l'expérience</label>
+          <textarea id="commentaire_general" placeholder="Vos impressions générales..."></textarea>
+        </div>
+      </section>
+
+      <!-- Section 2 : Sélection / Ajout d'objets -->
+      <section class="card">
+        <h2>🎯 Objets utilisés</h2>
+        <p class="section-desc">Ajoutez les objets que vous avez effectivement utilisés</p>
+
+        <div class="info-box">
+          <strong>Instructions :</strong> Saisissez le nom d'un objet (ou cliquez sur une suggestion) puis cliquez sur <strong>« Ajouter cet objet »</strong>. Les questions d'évaluation apparaîtront automatiquement ci-dessous.
+        </div>
+
+        <div class="add-object-row">
+          <input type="text" id="newObjectName" placeholder="Ex. : Règle de lecture, Time Timer, Casque anti-bruit..." />
+          <button type="button" class="btn btn-primary" id="addObjectBtn">➕ Ajouter cet objet</button>
+        </div>
+
+        <div class="helper-note">Toutes les possibilités d'objets (cliquez pour ajouter en un clic) :</div>
+        <div class="chips">
+          <button type="button" class="chip" data-name="Règle de lecture">+ Règle de lecture</button>
+          <button type="button" class="chip" data-name="Assise flexible / Coussin">+ Assise flexible / Coussin</button>
+          <button type="button" class="chip" data-name="Chaise équipée / Élastique de chaise">+ Chaise équipée / Élastique</button>
+          <button type="button" class="chip" data-name="Équerre adaptée">+ Équerre adaptée</button>
+          <button type="button" class="chip" data-name="Time Timer / Gestion du temps">+ Time Timer</button>
+          <button type="button" class="chip" data-name="Casque anti-bruit">+ Casque anti-bruit</button>
+          <button type="button" class="chip" data-name="Enregistreur audio / Pince parlante">+ Enregistreur audio / Pince parlante</button>
+          <button type="button" class="chip" data-name="Téléphone de lecture / Chuchoteur">+ Téléphone de lecture / Chuchoteur</button>
+          <button type="button" class="chip" data-name="Lecteur audio / Histoires enregistrées">+ Lecteur audio</button>
+          <button type="button" class="chip" data-name="Visualiseur / Support de modélisation">+ Visualiseur</button>
+          <button type="button" class="chip" data-name="Jeu de cohésion / Ludopédagogie">+ Jeu de cohésion / Ludopédagogie</button>
+          <button type="button" class="chip" data-name="Outil de régulation des conflits">+ Régulation des conflits</button>
+          <button type="button" class="chip" data-name="Outil d'aide à l'attention">+ Aide à l'attention</button>
+          <button type="button" class="chip" data-name="Matériel langage / lexique (maternelle)">+ Langage / Lexique</button>
+        </div>
+      </section>
+
+      <!-- Section 3 : Évaluation dynamique des objets -->
+      <section class="card" id="dynamicObjectsSection" style="display:none;">
+        <h2>🔍 Évaluation des objets utilisés</h2>
+        <p class="section-desc">Questions spécifiques pour chaque objet que vous avez utilisé</p>
+        <div id="objectsContainer"></div>
+      </section>
+
+      <!-- Section 4 : Recommandations -->
+      <section class="card">
+        <h2>💡 Recommandations</h2>
+        <p class="section-desc">Vos suggestions pour améliorer cette malle</p>
+
+        <div class="field">
+          <label for="objets_manquants">Y a-t-il des objets qui manquaient selon vous ?</label>
+          <textarea id="objets_manquants" placeholder="Décrivez les objets que vous auriez aimé avoir..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="suggestions_amelioration">Suggestions d'amélioration</label>
+          <textarea id="suggestions_amelioration" placeholder="Vos idées pour améliorer cette malle..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="recommandation_collegue">Recommanderiez-vous cette malle à un collègue ?<span class="req">*</span></label>
+          <select id="recommandation_collegue" required>
+            <option value="">-- Sélectionnez une réponse --</option>
+            <option value="Oui, absolument">Oui, absolument</option>
+            <option value="Oui, probablement">Oui, probablement</option>
+            <option value="Peut-être">Peut-être</option>
+            <option value="Probablement pas">Probablement pas</option>
+            <option value="Non, pas du tout">Non, pas du tout</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Section 5 : Tutoriel + Boutons facilitants pour transmettre les réponses -->
+      <section class="card">
+        <h2>📤 Enregistrer et transmettre vos réponses</h2>
+        <p class="section-desc">Ce formulaire est en accès libre et 100 % confidentiel : aucune donnée n'est stockée sur un serveur.</p>
+
+        <div class="tuto-box">
+          <p class="tuto-title">🧭 Mode d'emploi rapide (3 étapes)</p>
+          <ol class="tuto-steps">
+            <li>Vérifiez que tous les champs marqués d'une étoile rouge (<span class="req">*</span>) sont bien remplis.</li>
+            <li>Cliquez sur l'un des boutons ci-dessous pour <strong>télécharger</strong> vos réponses (format JSON pour Educobjet ou CSV pour Excel/Calc) <strong>ou copier</strong> le résumé texte.</li>
+            <li>Envoyez le fichier téléchargé ou collez le résumé dans un e-mail adressé au formateur / gestionnaire de la malle.</li>
+          </ol>
+        </div>
+
+        <div class="export-actions">
+          <button type="button" class="btn btn-primary btn-large" id="btnExportJson">
+            <span>📥 Télécharger en JSON</span>
+            <small>Format compatible Educobjet</small>
+          </button>
+
+          <button type="button" class="btn btn-success btn-large" id="btnExportCsv">
+            <span>📊 Télécharger en CSV</span>
+            <small>Ouvrable dans Excel / Calc</small>
+          </button>
+
+          <button type="button" class="btn btn-secondary btn-large" id="btnCopyText">
+            <span>📋 Copier le résumé texte</span>
+            <small>Prêt à coller dans un e-mail</small>
+          </button>
+
+          <button type="button" class="btn btn-secondary btn-large" id="btnMailto">
+            <span>✉️ Préparer un e-mail</span>
+            <small>Ouvre votre messagerie avec le résumé</small>
+          </button>
+        </div>
+
+        <div id="errorMsg" class="error-msg" role="alert"></div>
+        <div id="feedbackMsg" class="feedback-msg" role="status"></div>
+
+        <div class="preview-box" id="previewBox">
+          <label for="previewText">Aperçu du résumé texte (copié ou prêt à copier manuellement) :</label>
+          <textarea id="previewText" readonly></textarea>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <script>
+    // --- Mode Lecture facilitée ---
+    const toggleFalcBtn = document.getElementById('toggleFalc');
+    toggleFalcBtn.addEventListener('click', () => {
+      const active = document.body.classList.toggle('lecture-facilitee');
+      toggleFalcBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      toggleFalcBtn.textContent = active ? '✅ Lecture facilitée activée' : '👁️ Lecture facilitée';
+    });
+
+    // --- Gestion dynamique des objets ---
+    const newObjectInput = document.getElementById('newObjectName');
+    const addObjectBtn = document.getElementById('addObjectBtn');
+    const dynamicSection = document.getElementById('dynamicObjectsSection');
+    const objectsContainer = document.getElementById('objectsContainer');
+
+    let objectCounter = 0;
+
+    function addObjectBlock(name) {
+      const cleanName = (name || '').trim();
+      if (!cleanName) {
+        newObjectInput.focus();
+        return;
+      }
+
+      objectCounter++;
+      const uid = 'obj_' + Date.now() + '_' + objectCounter;
+
+      const card = document.createElement('div');
+      card.className = 'object-card';
+      card.dataset.objectId = uid;
+      card.dataset.objectName = cleanName;
+
+      card.innerHTML = `
+        <div class="object-card-header">
+          <h3 class="object-card-title">🔍 Évaluation de l'objet : ${escapeHtml(cleanName)}</h3>
+          <button type="button" class="btn btn-danger-outline" data-remove="${uid}">Retirer</button>
+        </div>
+
+        <div class="field">
+          <label for="${uid}_cas_utilisation">Quel cas d'utilisation ?<span class="req">*</span></label>
+          <input type="text" id="${uid}_cas_utilisation" data-qid="cas_utilisation" data-label="Cas d'utilisation" placeholder="Décrivez brièvement le contexte d'utilisation..." required />
+        </div>
+
+        <div class="field">
+          <label for="${uid}_type_utilisation">Quel type d'utilisation ?<span class="req">*</span></label>
+          <select id="${uid}_type_utilisation" data-qid="type_utilisation" data-label="Type d'utilisation" required>
+            <option value="">-- Sélectionnez une réponse --</option>
+            <option value="Utilisation individuelle">Utilisation individuelle</option>
+            <option value="Utilisation en petit groupe">Utilisation en petit groupe</option>
+            <option value="Utilisation en classe entière">Utilisation en classe entière</option>
+            <option value="Utilisation en atelier">Utilisation en atelier</option>
+            <option value="Utilisation libre">Utilisation libre</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="${uid}_utilisation_vicariante">Utilisation non anticipée ?<span class="req">*</span></label>
+          <select id="${uid}_utilisation_vicariante" data-qid="utilisation_vicariante" data-label="Utilisation non anticipée" required>
+            <option value="">-- Sélectionnez une réponse --</option>
+            <option value="Oui">Oui</option>
+            <option value="Non">Non</option>
+          </select>
+
+          <div class="conditional-field" id="${uid}_vicariante_wrap">
+            <label for="${uid}_description_utilisation_vicariante">Si oui, décrivez cette utilisation non anticipée</label>
+            <textarea id="${uid}_description_utilisation_vicariante" data-qid="description_utilisation_vicariante" data-label="Description de l'utilisation non anticipée" placeholder="Décrivez comment cette utilisation non anticipée s'est déroulée..."></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="${uid}_efficacite_objet">Efficacité de cet objet ?<span class="req">*</span></label>
+          <select id="${uid}_efficacite_objet" data-qid="efficacite_objet" data-label="Efficacité de l'objet" required>
+            <option value="">-- Sélectionnez une réponse --</option>
+            <option value="Très efficace">Très efficace</option>
+            <option value="Efficace">Efficace</option>
+            <option value="Moyennement efficace">Moyennement efficace</option>
+            <option value="Peu efficace">Peu efficace</option>
+            <option value="Pas efficace du tout">Pas efficace du tout</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="${uid}_commentaire_objet">Commentaire libre sur cet objet</label>
+          <textarea id="${uid}_commentaire_objet" data-qid="commentaire_objet" data-label="Commentaire sur l'objet" placeholder="Vos observations, difficultés rencontrées, suggestions..."></textarea>
+        </div>
+      `;
+
+      objectsContainer.appendChild(card);
+      dynamicSection.style.display = 'block';
+      newObjectInput.value = '';
+
+      // Gestion du champ conditionnel (utilisation_vicariante === 'Oui')
+      const vicSelect = card.querySelector(`#${uid}_utilisation_vicariante`);
+      const vicWrap = card.querySelector(`#${uid}_vicariante_wrap`);
+      vicSelect.addEventListener('change', () => {
+        if (vicSelect.value === 'Oui') {
+          vicWrap.classList.add('visible');
+        } else {
+          vicWrap.classList.remove('visible');
+          card.querySelector(`#${uid}_description_utilisation_vicariante`).value = '';
+        }
+      });
+
+      // Suppression d'un objet
+      card.querySelector(`[data-remove="${uid}"]`).addEventListener('click', () => {
+        card.remove();
+        if (objectsContainer.children.length === 0) {
+          dynamicSection.style.display = 'none';
+        }
+      });
+    }
+
+    addObjectBtn.addEventListener('click', () => addObjectBlock(newObjectInput.value));
+    newObjectInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addObjectBlock(newObjectInput.value);
+      }
+    });
+
+    document.querySelectorAll('.chip').forEach((chip) => {
+      chip.addEventListener('click', () => addObjectBlock(chip.dataset.name));
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // --- Validation & Collecte des données ---
+    const errorMsg = document.getElementById('errorMsg');
+    const feedbackMsg = document.getElementById('feedbackMsg');
+    const previewBox = document.getElementById('previewBox');
+    const previewText = document.getElementById('previewText');
+
+    function showError(msg) {
+      errorMsg.textContent = msg;
+      errorMsg.classList.add('show');
+      feedbackMsg.classList.remove('show');
+    }
+
+    function showSuccess(msg) {
+      feedbackMsg.textContent = msg;
+      feedbackMsg.classList.add('show');
+      errorMsg.classList.remove('show');
+    }
+
+    function validateForm() {
+      const form = document.getElementById('evalForm');
+      if (!form.checkValidity()) {
+        const firstInvalid = form.querySelector(':invalid');
+        if (firstInvalid) firstInvalid.focus();
+        showError('⚠️ Merci de remplir tous les champs obligatoires marqués d’une étoile rouge (*) avant d’exporter.');
+        return false;
+      }
+      errorMsg.classList.remove('show');
+      return true;
+    }
+
+    function collectRows() {
+      const empruntId = 'emp_' + Date.now();
+      const nom = document.getElementById('nom').value.trim();
+      const prenom = document.getElementById('prenom').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const malle = document.getElementById('malle').value.trim();
+      const dateCompletion = new Date().toISOString();
+
+      const rows = [];
+      const pushRow = (objet, qid, label, reponse) => {
+        rows.push({
+          emprunt_id: empruntId,
+          nom,
+          prenom,
+          email,
+          malle,
+          type_questionnaire: 'post-retour',
+          date_completion: dateCompletion,
+          objet,
+          question_id: qid,
+          question_label: label,
+          reponse
+        });
+      };
+
+      // Section générale
+      pushRow('', 'satisfaction_globale', 'Satisfaction globale', document.getElementById('satisfaction_globale').value);
+      pushRow('', 'commentaire_general', 'Commentaire général', document.getElementById('commentaire_general').value.trim());
+
+      // Objets dynamiques
+      objectsContainer.querySelectorAll('.object-card').forEach((card) => {
+        const objName = card.dataset.objectName;
+        card.querySelectorAll('[data-qid]').forEach((el) => {
+          pushRow(objName, el.dataset.qid, el.dataset.label, el.value.trim());
+        });
+      });
+
+      // Recommandations
+      pushRow('', 'objets_manquants', 'Objets manquants', document.getElementById('objets_manquants').value.trim());
+      pushRow('', 'suggestions_amelioration', "Suggestions d'amélioration", document.getElementById('suggestions_amelioration').value.trim());
+      pushRow('', 'recommandation_collegue', 'Recommandation à un collègue', document.getElementById('recommandation_collegue').value);
+
+      return rows;
+    }
+
+    function buildTextSummary(rows) {
+      if (!rows.length) return '';
+      const meta = rows[0];
+      let out = [];
+      out.push('=== RETOUR QUESTIONNAIRE POST-RETOUR ===');
+      if (meta.prenom || meta.nom) out.push(`Utilisateur : ${meta.prenom} ${meta.nom}`.trim());
+      if (meta.email) out.push(`E-mail : ${meta.email}`);
+      if (meta.malle) out.push(`Malle : ${meta.malle}`);
+      out.push(`Date : ${new Date(meta.date_completion).toLocaleString('fr-FR')}`);
+      out.push('');
+
+      let currentObj = null;
+      rows.forEach((r) => {
+        if (r.objet !== currentObj) {
+          currentObj = r.objet;
+          out.push(currentObj ? `\n--- OBJET : ${currentObj} ---` : '--- ÉVALUATION GÉNÉRALE / RECOMMANDATIONS ---');
+        }
+        if (r.reponse !== '') {
+          out.push(`• ${r.question_label} : ${r.reponse}`);
+        }
+      });
+      return out.join('\n');
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // --- Actions des 4 boutons facilitants ---
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      if (!validateForm()) return;
+      const rows = collectRows();
+      const payload = { questionnaires_reponses: rows };
+      const dateStr = new Date().toISOString().slice(0, 10);
+      downloadFile(JSON.stringify(payload, null, 2), `retour_educobjet_${dateStr}.json`, 'application/json;charset=utf-8');
+      showSuccess('✅ Fichier JSON téléchargé ! Il ne vous reste plus qu’à l’envoyer par e-mail ou à le déposer dans l’espace partagé.');
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      if (!validateForm()) return;
+      const rows = collectRows();
+      const headers = Object.keys(rows[0]);
+      const csvLines = [
+        headers.join(';'),
+        ...rows.map((r) => headers.map((h) => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(';'))
+      ];
+      const dateStr = new Date().toISOString().slice(0, 10);
+      // BOM UTF-8 pour ouverture propre dans Excel
+      downloadFile('\uFEFF' + csvLines.join('\r\n'), `retour_educobjet_${dateStr}.csv`, 'text/csv;charset=utf-8');
+      showSuccess('✅ Fichier CSV téléchargé ! Vous pouvez l’ouvrir dans Excel/Calc ou l’envoyer directement.');
+    });
+
+    document.getElementById('btnCopyText').addEventListener('click', async () => {
+      if (!validateForm()) return;
+      const text = buildTextSummary(collectRows());
+      previewText.value = text;
+      previewBox.classList.add('show');
+      try {
+        await navigator.clipboard.writeText(text);
+        showSuccess('✅ Résumé copié dans le presse-papiers ! Il vous suffit de le coller (Ctrl+V / Cmd+V) dans votre e-mail.');
+      } catch (e) {
+        previewText.select();
+        showSuccess('ℹ️ Le résumé est affiché ci-dessous : faites Copier (Ctrl+C / Cmd+C) puis collez-le dans votre e-mail.');
+      }
+    });
+
+    document.getElementById('btnMailto').addEventListener('click', () => {
+      if (!validateForm()) return;
+      const rows = collectRows();
+      const malle = rows[0].malle || 'malle éducative';
+      const subject = encodeURIComponent(`Retour questionnaire post-retour – ${malle}`);
+      const body = encodeURIComponent(buildTextSummary(rows));
+      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+      showSuccess('✉️ Votre messagerie va s’ouvrir avec le résumé pré-rempli. Il vous suffit d’ajouter le destinataire et d’envoyer.');
+    });
+  </script>
+</body>
+</html>
